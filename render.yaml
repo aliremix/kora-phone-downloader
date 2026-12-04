@@ -1,0 +1,15 @@
+# Render free Web Service for the Kora Phone Downloader bot.
+# The bot also serves a tiny health endpoint on $PORT (see bot.py).
+services:
+  - type: web
+    name: kora-phone-downloader
+    env: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: python bot.py
+    envVars:
+      - key: BOT_TOKEN
+        sync: false
+      - key: CHANNEL
+        value: "@koraphone"
+      - key: STARS_PRICE
+        value: "50"

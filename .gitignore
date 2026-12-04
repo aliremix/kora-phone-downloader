@@ -1,0 +1,11 @@
+# Secrets — NEVER commit these (the bot token lives here).
+.env
+# Runtime state.
+venv/
+__pycache__/
+*.pyc
+bot.log
+data/
+*.mp4
+*.part
+*.ytdl
