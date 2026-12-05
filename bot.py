@@ -207,6 +207,13 @@ def _download_sync(url: str, formats, workdir: Path, progress_cb) -> tuple[Path,
             "no_warnings": True,
             "noplaylist": True,                 # one video, never a playlist
             "progress_hooks": [progress_cb],
+            # YouTube wall fix (2026-12-05): the default web client gets
+            # "Sign in to confirm you're not a bot" on datacenter IPs.
+            # tv_embedded bypasses that check; default is the fallback.
+            # Only affects the youtube extractor; other sites ignore it.
+            "extractor_args": {
+                "youtube": {"player_client": ["tv_embedded", "default"]}
+            },
         }
         # VM-only TLS quirk: this sandbox sits behind an egress proxy whose
         # certificate yt-dlp does not trust. Set YTDLP_NO_CHECK_CERT=1 only
