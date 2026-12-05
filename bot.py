@@ -476,6 +476,11 @@ def main() -> None:
     app.add_handler(CallbackQueryHandler(on_joined_button, pattern="^joined$"))
     app.add_handler(MessageHandler(filters.TEXT & ~filters.COMMAND, on_link))
     log.info("Bot starting — channel %s, Stars price %s", CHANNEL, STARS_PRICE)
+    # Python 3.14 (Bot-Hosting) no longer creates an implicit event loop:
+    # run_polling() calls asyncio.get_event_loop() and crashes with
+    # "There is no current event loop in thread 'MainThread'".
+    # Create + set one explicitly; harmless on 3.13 (FadeHost).
+    asyncio.set_event_loop(asyncio.new_event_loop())
     # Short long-poll timeout: the VM egress proxy drops idle connections held
     # open for ~30 s, which breaks the default 10 s+ poll loop with Forbidden
     # errors. A 5 s poll returns fast and keeps updates flowing.
