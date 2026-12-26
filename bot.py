@@ -212,7 +212,7 @@ def _download_sync(url: str, formats, workdir: Path, progress_cb) -> tuple[Path,
             # tv_embedded bypasses that check; default is the fallback.
             # Only affects the youtube extractor; other sites ignore it.
             "extractor_args": {
-                "youtube": {"player_client": ["tv_embedded", "default"]}
+                "youtube": {"player_client": ["visionos", "android_vr", "default"]}
             },
         }
         # VM-only TLS quirk: this sandbox sits behind an egress proxy whose
